@@ -1,0 +1,133 @@
+<refsect1 id='dyndns'>
+    <title>DYNAMIC DNS UPDATES</title>
+    <para>
+        The dynamic DNS update feature allows back ends to automatically
+        update the domain's DNS server with the IP addresses of the client.
+        If enabled, updates will happen whenever the back end goes online.
+        Manually going offline (by sending SIGUSR1 to the main sssd process) and
+        on again (by sending SIGUSR2) can be used to trigger a one-off update.
+        Additionally, updates can be triggered based on an interval timer.
+    </para>
+    <refsect2 id="dyndns_2">
+        <title>Configuration</title>
+        <variablelist>
+
+            <varlistentry>
+                <term>dyndns_update (boolean)</term>
+                <listitem>
+                    <para>
+                        Optional. When enabled, SSSD will update the host's
+                        address records when the back end goes online.
+                    </para>
+                    <para>
+                        Default: True (AD), False (IPA)
+                    </para>
+                </listitem>
+            </varlistentry>
+
+            <varlistentry>
+                <term>dyndns_update_ptr (boolean)</term>
+                <listitem>
+                    <para>
+                        Optional. When enabled, SSSD will update the host's
+                        addresses' PTR records. Applicable only when
+                        dyndns_update is true.
+                    </para>
+                    <para>
+                        Default: False
+                    </para>
+                </listitem>
+            </varlistentry>
+
+            <varlistentry>
+                <term>dyndns_ttl (integer)</term>
+                <listitem>
+                    <para>
+                        The TTL to apply to the updated DNS records.
+                    </para>
+                    <para>
+                        Default: 1200 (seconds)
+                    </para>
+                </listitem>
+            </varlistentry>
+
+            <varlistentry>
+                <term>dyndns_iface (string)</term>
+                <listitem>
+                    <para>
+                        Optional. A list of interface names whose IP addresses
+                        should be used for dynamic DNS updates. Can be a
+                        wildcard pattern. If an entry is prefixed with <emphasis>!</emphasis>,
+                        the interface name or wildcard will be used to exclude
+                        interfaces. Patterns are evaluated with the rules
+                        documented in
+                        <citerefentry>
+                            <refentrytitle>glob</refentrytitle>
+                            <manvolnum>7</manvolnum>
+                        </citerefentry>
+                        .
+                    </para>
+                    <para>
+                        Default: the IP addresses of the interface used to
+                        connect to the domain's LDAP server will be used.
+                    </para>
+                    <para>
+                        Example: dyndns_iface = em[12], !vnet1, vnet*
+                    </para>
+                </listitem>
+            </varlistentry>
+
+            <varlistentry>
+                <term>dyndns_address (string)</term>
+                <listitem>
+                    <para>
+                        Optional. A list of IP addresses or IP networks which
+                        will be used to filter the addresses to be used for
+                        dynamic DNS updates. Network addresses must be in CIDR
+                        format. If an entry is prefixed with
+			<emphasis>!</emphasis>, the address or network will be
+			excluded.
+                        The <emphasis>best match</emphasis> is used to
+                        determine whether an address is included or excluded
+                        (i.e., a longer prefix takes precedence).
+                    </para>
+                    <para>
+                        Default: No filtering of IP addresses.
+                    </para>
+                    <para>
+                        Example: dyndns_address = 10.0.0.0/16, !10.0.1.0/24
+                    </para>
+                </listitem>
+            </varlistentry>
+
+            <varlistentry>
+                <term>dyndns_auth (string)</term>
+                <listitem>
+                    <para>
+                        Optional. Whether dynamic DNS updates should be secured
+                        with GSS-TSIG. Authentication can be disalbed by setting
+                        this option to 'none'.
+                    </para>
+                    <para>
+                        Default: GSS-TSIG
+                    </para>
+                </listitem>
+            </varlistentry>
+
+            <varlistentry>
+                <term>dyndns_auth_ptr (string)</term>
+                <listitem>
+                    <para>
+                        Optional. Whether dynamic DNS updates should be secured
+                        with GSS-TSIG. Authentication can be disalbed by setting
+                        this option to 'none'.
+                    </para>
+                    <para>
+                        Default: GSS-TSIG
+                    </para>
+                </listitem>
+
+            </varlistentry>
+        </variablelist>
+    </refsect2>
+</refsect1>

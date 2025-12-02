@@ -1519,6 +1519,8 @@ ldap_account_expire_policy = ad
         </para>
     </refsect1>
 
+        <xi:include xmlns:xi="http://www.w3.org/2001/XInclude" href="include/dyndns.xml" />
+
 	<xi:include xmlns:xi="http://www.w3.org/2001/XInclude" href="include/seealso.xml" />
 
 </refentry>
